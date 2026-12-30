@@ -21,9 +21,11 @@ public class Broadcaster {
 
     public void broadcast(ServerOutput output) {
         for (Client client : game.getClients()) {
-            try {
-                client.getObjectOutput().writeObject(output);
-            } catch (IOException e) { e.printStackTrace(); }
+            if (client instanceof RealClient realClient) {
+                try {
+                    realClient.getObjectOutput().writeObject(output);
+                } catch (IOException e) { e.printStackTrace(); }
+            }
         }
     }
 }

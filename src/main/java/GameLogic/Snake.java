@@ -15,7 +15,7 @@ public class Snake {
 
     public Snake(Client client) {
         parts = new ArrayList<>();
-        head = new SnakeHead(360, 360);
+        head = new SnakeHead(360, 360, this);
         parts.add(head);
         applesEaten = 0;
         direction = 'R';
@@ -37,8 +37,8 @@ public class Snake {
             case 'R': head.setX(head.getX() + UNIT_SIZE); break;
         }
 
-        head.setX((head.getX() + FRAME_SIZE) % FRAME_SIZE);
-        head.setY((head.getY() + FRAME_SIZE) % FRAME_SIZE);
+        //head.setX((head.getX() + FRAME_SIZE) % FRAME_SIZE);
+        //head.setY((head.getY() + FRAME_SIZE) % FRAME_SIZE);
 
     }
 
@@ -61,11 +61,19 @@ public class Snake {
     }
 
     public boolean checkCollision() {
+        if (head.getX() < 0 ||
+            head.getX() >= FRAME_SIZE ||
+            head.getY() < 0 ||
+            head.getY() >= FRAME_SIZE) {
+            return true;
+        }
+
         for (int i = parts.size() - 1; i > 0; i--) {
             if (head.checkCollision(parts.get(i).getX(), parts.get(i).getY())) {
                 return true;
             }
         }
+
         return false;
     }
 
@@ -76,4 +84,8 @@ public class Snake {
     public int getApplesEaten() { return applesEaten; }
     public ArrayList<SnakeParts> getSnakeParts() { return parts; }
     public Client getOwner() { return owner; }
+    public int getX() { return head.getX(); }
+    public int getY() { return head.getY(); }
+    public SnakeHead getSnakeHead() { return head; }
+    public int getSize() { return parts.size(); }
 }

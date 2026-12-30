@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-public class DatabaseUtility {
+/*public class DatabaseUtility {
     private static Connection connection = DatabaseConnection.getConnection();
     public static void addScore(String username, int score) {
         if (checkHighScore(score)) {
@@ -56,4 +56,4 @@ public class DatabaseUtility {
             }
         } catch (SQLException e) { e.printStackTrace(); }
     }
-}
+}*/

@@ -9,7 +9,7 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
 import ClientManagement.Broadcaster;
-import ClientManagement.Client;
+import ClientManagement.RealClient;
 
 
 public class SnakesServer {
@@ -30,7 +30,7 @@ public class SnakesServer {
                 try {
                     Socket clientSocket = serverSocket.accept();
                     if (clientSocket != null) {
-                        new Client(clientSocket, game, broadcaster, key, clientCount);
+                        new RealClient(clientSocket, game, broadcaster, key, clientCount);
                         clientCount++;
                     }
                 } catch (Exception e) { e.printStackTrace(); }
